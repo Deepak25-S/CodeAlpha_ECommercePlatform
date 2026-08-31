@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | ApexMarket India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">Apex<span>Market</span></a>
+            <span style="font-weight: 600; color: #64748b;">🔒 Secure Checkout</span>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 2rem 1.5rem;">
+        <h2 style="margin-bottom: 1.5rem;">Checkout & Delivery Details</h2>
+        
+        <form id="checkout-form" style="display: grid; grid-template-columns: 1fr 380px; gap: 2rem;">
+            
+            <!-- Address & Payment Details Form -->
+            <div class="checkout-fields" style="background: #fff; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px;">
+                <h3 style="margin-bottom: 1rem;">1. Delivery Address</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <input type="text" id="cust-first-name" placeholder="First Name" required style="padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <input type="text" id="cust-last-name" placeholder="Last Name" required style="padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <input type="email" id="cust-email" placeholder="Email Address" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                </div>
+
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="cust-address" placeholder="Flat, House no., Building, Street" required style="width: 100%; padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <input type="text" id="cust-city" placeholder="City" required style="padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <input type="text" id="cust-state" placeholder="State" required style="padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                    <input type="text" id="cust-pincode" placeholder="PIN Code" required style="padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 4px;">
+                </div>
+
+                <h3 style="margin-bottom: 1rem;">2. Payment Method</h3>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer;">
+                        <input type="radio" name="payment" value="upi" checked> UPI / GPay / PhonePe / Paytm
+                    </label>
+                    <label style="display: block; margin-bottom: 0.5rem; cursor: pointer;">
+                        <input type="radio" name="payment" value="card"> Credit / Debit Card
+                    </label>
+                    <label style="display: block; cursor: pointer;">
+                        <input type="radio" name="payment" value="cod"> Cash on Delivery (COD)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-block-primary" style="padding: 0.8rem; font-size: 1rem;">Place Order Now</button>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="card summary-card" style="background: #fff; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px; height: fit-content;">
+                <h3 style="margin-bottom: 1rem;">Order Details</h3>
+                <div id="checkout-items-list" style="max-height: 250px; overflow-y: auto; margin-bottom: 1rem; border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem;"></div>
+                
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Subtotal</span>
+                    <span id="checkout-subtotal">₹0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>GST (18%)</span>
+                    <span id="checkout-gst">₹0.00</span>
+                </div>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700;">
+                    <span>Total Amount</span>
+                    <span id="checkout-total" style="color: #2563eb;">₹0.00</span>
+                </div>
+            </div>
+
+        </form>
+    </main>
+
+    <script src="js/checkout.js"></script>
+</body>
+</html>

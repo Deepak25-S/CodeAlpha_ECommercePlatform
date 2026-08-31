@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed | ApexMarket India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">Apex<span>Market</span></a>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 4rem 1.5rem; max-width: 650px;">
+        <div style="background: #fff; padding: 2.5rem; border-radius: 8px; border: 1px solid #e2e8f0; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="margin-bottom: 0.5rem; color: #16a34a;">Order Confirmed!</h2>
+            <p style="color: #64748b; margin-bottom: 2rem;">Thank you for shopping with ApexMarket India. We have received your order and are preparing it for shipment.</p>
+            
+            <div id="order-summary-box" style="background: #f8fafc; padding: 1.5rem; border-radius: 6px; text-align: left; margin-bottom: 2rem; border: 1px solid #e2e8f0;">
+                <!-- Summary details loaded dynamically -->
+            </div>
+
+            <a href="index.html" class="btn-block-primary" style="display: inline-block; text-decoration: none; width: auto; padding: 0.8rem 2rem;">Continue Shopping</a>
+        </div>
+    </main>
+
+    <script>
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const lastOrder = JSON.parse(localStorage.getItem('apex_last_order'));
+            const summaryBox = document.getElementById('order-summary-box');
+
+            if (!lastOrder) {
+                summaryBox.innerHTML = '<p style="text-align: center; color: #64748b;">No recent order found.</p>';
+                return;
+            }
+
+            summaryBox.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                    <strong>Order ID:</strong>
+                    <span>${lastOrder.orderId}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                    <strong>Payment Method:</strong>
+                    <span style="text-transform: uppercase;">${lastOrder.paymentMethod}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.75rem;">
+                    <strong>Est. Delivery:</strong>
+                    <span>3 - 5 Business Days</span>
+                </div>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem;">
+                    <span>Total Paid:</span>
+                    <span style="color: #2563eb;">${formatCurrency(lastOrder.total)}</span>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>

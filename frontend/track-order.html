@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Order</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .track-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            font-family: Arial, sans-serif;
+        }
+        .track-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        .track-form input {
+            flex: 1;
+            padding: 10px 14px;
+            font-size: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .track-form button {
+            padding: 10px 20px;
+            font-size: 15px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        .track-form button:hover {
+            background: #0056b3;
+        }
+        .status-box {
+            background: #f8f9fa;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+            margin-top: 15px;
+        }
+        .status-box h3 {
+            margin-top: 0;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="track-container">
+        <h2>Track Your Order</h2>
+        <p>Enter the Tracking ID generated during checkout to view your order status.</p>
+
+        <form id="track-form" class="track-form">
+            <input type="text" id="tracking-input" placeholder="e.g. TRK-123456" required>
+            <button type="submit">Track</button>
+        </form>
+
+        <div id="tracking-result"></div>
+
+        <p style="margin-top: 20px;"><a href="index.html">← Back to Shop</a></p>
+    </div>
+
+    <script>
+        document.getElementById('track-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('tracking-input').value.trim();
+            const resultBox = document.getElementById('tracking-result');
+            
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            const order = orders.find(o => o.trackingId === id);
+
+            if (order) {
+                resultBox.innerHTML = `
+                    <div class="status-box">
+                        <h3>Status: ${order.status}</h3>
+                        <p><strong>Tracking ID:</strong> ${order.trackingId}</p>
+                        <p><strong>Date Placed:</strong> ${order.date}</p>
+                        <p><strong>Estimated Delivery:</strong> ${order.estimatedDelivery}</p>
+                    </div>
+                `;
+            } else {
+                resultBox.innerHTML = `<p style="color: #dc3545; margin-top: 15px;">No order found with ID "${id}". Complete a checkout first to get a valid ID!</p>`;
+            }
+        });
+    </script>
+</body>
+</html>

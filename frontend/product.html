@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | ApexMarket India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">Apex<span>Market</span></a>
+            <div class="header-actions">
+                <a href="index.html" class="nav-btn">← Back to Catalog</a>
+                <a href="cart.html" class="nav-btn primary-cart-btn">View Cart</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: 3rem 1.5rem;">
+        <div id="product-detail-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: #fff; padding: 2rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+            <!-- Dynamic Product Content Injected via JavaScript -->
+        </div>
+    </main>
+
+    <script>
+        /**
+         * Currency Formatter Utility
+         */
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' }).format(amount);
+        }
+
+        async function loadProductDetails() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            const container = document.getElementById('product-detail-container');
+
+            if (!productId) {
+                container.innerHTML = '<p>Product not found.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:5000/api/products/${productId}`);
+                const result = await response.json();
+
+                if (!result.success || !result.data) {
+                    container.innerHTML = '<p>Product not found.</p>';
+                    return;
+                }
+
+                const product = result.data;
+                container.innerHTML = `
+                    <div>
+                        <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 8px; object-fit: cover; max-height: 400px;">
+                    </div>
+                    <div>
+                        <span style="text-transform: uppercase; font-size: 0.85rem; color: #2563eb; font-weight: 700;">${product.category}</span>
+                        <h1 style="margin: 0.5rem 0 1rem; font-size: 2rem;">${product.name}</h1>
+                        <div style="font-size: 1.25rem; color: #d97706; margin-bottom: 1rem;">★ ${product.rating} / 5.0</div>
+                        <div style="font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 1.5rem;">${formatCurrency(product.price)}</div>
+                        <p style="color: #64748b; margin-bottom: 2rem; line-height: 1.6;">
+                            Includes 1-year official manufacturer warranty. Eligible for Free Express Delivery across India and 7-day hassle-free replacement.
+                        </p>
+                        <button onclick="addToCartFromDetails('${product.id}', '${product.name}', ${product.price}, '${product.image}')" class="btn-block-primary" style="padding: 1rem; font-size: 1.1rem;">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+            } catch (err) {
+                container.innerHTML = '<p>Unable to load product details. Make sure the backend server is running.</p>';
+            }
+        }
+
+        function addToCartFromDetails(id, name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('apex_cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, name, price, image, quantity: 1 });
+            }
+            localStorage.setItem('apex_cart', JSON.stringify(cart));
+            alert(`${name} added to cart!`);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProductDetails);
+    </script>
+</body>
+</html>

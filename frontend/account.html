@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account - ApexMarket</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div style="max-width: 400px; margin: 80px auto; padding: 25px; border: 1px solid #ccc; border-radius: 8px; text-align: center; font-family: sans-serif;">
+        <h2>User Account</h2>
+        <p id="status-text">Please log in to access your profile.</p>
+        
+        <form id="login-form">
+            <input type="email" id="user-email" placeholder="Email" style="width: 90%; padding: 10px; margin: 8px 0;" required><br>
+            <input type="password" id="user-pass" placeholder="Password" style="width: 90%; padding: 10px; margin: 8px 0;" required><br>
+            <button type="submit" style="width: 95%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 4px; margin-top: 10px; cursor: pointer;">Log In</button>
+        </form>
+
+        <br>
+        <a href="index.html">← Back to Store</a>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevents the page from refreshing
+            
+            const email = document.getElementById('user-email').value;
+            
+            // Save login state in local storage
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', email);
+
+            alert('Login successful! Redirecting to home...');
+            window.location.href = 'index.html'; // Redirect to main store page
+        });
+    </script>
+</body>
+</html>

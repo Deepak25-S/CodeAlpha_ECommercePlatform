@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexMarket India | Online Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar">
+        <div class="container announcement-content">
+            <p>🚀 Festive Sale: Up to 50% Off Select Items! Use Code: <strong>FESTIVE2026</strong></p>
+            <div class="announcement-links">
+                <a href="track-order.html">Track Order</a>
+                <a href="support.html">Customer Support</a>
+                <select id="currency-select" style="padding: 4px 8px; border-radius: 4px; border: 1px solid #ccc; background: #fff; cursor: pointer;">
+    <option value="INR">₹ INR</option>
+    <option value="USD">$ USD</option>
+    <option value="EUR">€ EUR</option>
+    <option value="GBP">£ GBP</option>
+</select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">Apex<span>Market</span></a>
+            <div class="header-search">
+                <input type="text" id="global-search" placeholder="Search across 10,000+ products, categories, brands...">
+                <button id="search-submit-btn">Search</button>
+            </div>
+            <div class="header-actions">
+                <button id="user-account-btn" class="nav-btn">Account</button>
+                <button id="wishlist-btn" class="nav-btn">Wishlist (<span id="wishlist-count">0</span>)</button>
+                <button id="cart-toggle-btn" class="nav-btn primary-cart-btn">Cart (<span id="cart-count">0</span>)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Category Navigation Menu -->
+    <nav class="category-nav">
+        <div class="container">
+            <ul class="category-menu">
+                <li class="cat-item active" data-category="all">All Categories</li>
+                <li class="cat-item" data-category="electronics">Electronics & Tech</li>
+                <li class="cat-item" data-category="fashion">Apparel & Fashion</li>
+                <li class="cat-item" data-category="home">Home & Living</li>
+                <li class="cat-item" data-category="accessories">Accessories</li>
+                <li class="cat-item" data-category="fitness">Sports & Fitness</li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container main-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar">
+            <div class="filter-header">
+                <h3>Filter Products</h3>
+                <button id="reset-filters" class="reset-btn">Reset All</button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-group">
+                <h4>Product Categories</h4>
+                <label class="checkbox-label"><input type="checkbox" class="cat-filter" value="electronics" checked> Electronics</label>
+                <label class="checkbox-label"><input type="checkbox" class="cat-filter" value="fashion" checked> Apparel</label>
+                <label class="checkbox-label"><input type="checkbox" class="cat-filter" value="home" checked> Home & Living</label>
+                <label class="checkbox-label"><input type="checkbox" class="cat-filter" value="accessories" checked> Accessories</label>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="filter-group">
+                <h4>Max Price</h4>
+                <input type="range" id="price-slider" min="500" max="50000" step="500" value="50000">
+                <div class="price-range-display">
+                    <span>₹500</span>
+                    <span id="price-max-label">₹50,000</span>
+                </div>
+            </div>
+
+            <!-- Minimum Rating Filter -->
+            <div class="filter-group">
+                <h4>Minimum Rating</h4>
+                <select id="rating-filter">
+                    <option value="0">All Ratings</option>
+                    <option value="4">4 Stars & Above</option>
+                    <option value="3">3 Stars & Above</option>
+                </select>
+            </div>
+        </aside>
+
+        <!-- Product Grid View -->
+        <section class="catalog-section">
+            <div class="catalog-header">
+                <h2 id="catalog-title">All Products</h2>
+                <div class="sort-controls">
+                    <label for="sort-select">Sort By:</label>
+                    <select id="sort-select">
+                        <option value="featured">Featured</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Highest Rated</option>
+                    </select>
+                </div>
+            </div>
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+    </main>
+
+    <!-- Slide-Out Shopping Cart Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-drawer-header">
+            <h3>Your Shopping Cart</h3>
+            <button id="close-cart-btn" class="close-btn">&times;</button>
+        </div>
+        <div id="cart-drawer-body" class="cart-drawer-body"></div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total-row">
+                <span>Subtotal:</span>
+                <span id="drawer-subtotal">₹0.00</span>
+            </div>
+            <button id="checkout-btn" class="btn-block-primary">Proceed to Checkout</button>
+        </div>
+    </div>
+    <div id="cart-overlay" class="cart-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

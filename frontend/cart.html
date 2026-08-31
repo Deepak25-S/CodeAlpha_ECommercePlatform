@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | ApexMarket India</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="brand-logo">Apex<span>Market</span></a>
+            <div class="header-actions">
+                <a href="index.html" class="nav-btn">← Continue Shopping</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container cart-page-layout" style="padding: 2rem 1.5rem;">
+        <h2>Your Shopping Cart</h2>
+        <div class="cart-grid" style="display: grid; grid-template-columns: 1fr 340px; gap: 2rem; margin-top: 1.5rem;">
+            
+            <!-- Items List Container -->
+            <div id="cart-page-items" class="cart-items-list">
+                <!-- Injected via JavaScript -->
+            </div>
+
+            <!-- Order Summary Card -->
+            <div class="card summary-card" style="background: #fff; padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px; height: fit-content;">
+                <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">₹0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Estimated GST (18%)</span>
+                    <span id="summary-gst">₹0.00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span>Delivery Charges</span>
+                    <span id="summary-shipping" style="color: #16a34a; font-weight: 600;">FREE</span>
+                </div>
+                <hr style="margin: 1rem 0; border: none; border-top: 1px solid #e2e8f0;">
+                <div style="display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem;">
+                    <span>Grand Total</span>
+                    <span id="summary-total">₹0.00</span>
+                </div>
+                <a href="checkout.html" class="btn-block-primary" style="display: block; text-align: center; text-decoration: none;">Proceed to Checkout</a>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>
